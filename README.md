@@ -74,7 +74,7 @@ npm.cmd --prefix frontend test
 npm.cmd --prefix frontend run typecheck
 ```
 
-La revisión en Windows registró **13 pruebas de backend, 6 de frontend**, comprobación de tipos, compilación y un recorrido en Edge. El estado del badge corresponde al flujo real en GitHub. [Resultados y reproducción en navegador](docs/pruebas.md)
+La revisión en Windows registró **13 pruebas de backend, 6 de frontend**, comprobación de tipos, compilación y un recorrido en Edge. GitHub Actions también verificó las pruebas en Linux y el arranque de la tienda con Docker Compose. [Resultados y reproducción en navegador](docs/pruebas.md)
 
 ## ¿Cómo evitar que dos clientes compren la última unidad?
 
