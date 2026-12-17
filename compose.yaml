@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_PASSWORD: "${SAMPLE_ADMIN_PASSWORD:?define una clave administrativa desechable}"
+      SAMPLE_DB_PASSWORD: "${SAMPLE_DB_PASSWORD:?define una clave desechable para la aplicación}"
+    volumes:
+      - datos_muestra:/var/lib/postgresql
+      - ./docker/iniciar.sql:/docker-entrypoint-initdb.d/01-muestra.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U firered_sample -d firered_ecommerce"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+  tienda:
+    build: .
+    environment:
+      FIRERED_SAMPLE_DSN: "postgresql+psycopg://firered_sample:${SAMPLE_DB_PASSWORD}@db:5432/firered_ecommerce"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${SAMPLE_PORT:-8077}:8077"
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  datos_muestra:
