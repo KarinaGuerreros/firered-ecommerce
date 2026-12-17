@@ -10,4 +10,6 @@ FireRed nació como un proyecto comercial privado de Karina Guerreros Huanca. Es
 | [Rutas y modelo](../firered/api.py) | La identidad efímera, los datos ficticios, la migración independiente y el cobro simulado pertenecen a la muestra. |
 | [Aislamiento](../scripts/local.py) | Se adaptó el patrón de clúster efímero en loopback, verificación del directorio de datos y cierre del proceso propio. |
 
-La identidad visual usa tipografías del sistema y dibujos originales en CSS. Las capturas muestran el funcionamiento local con datos ficticios. Las dependencias de terceros se instalan desde sus registros conservando sus licencias y avisos. Esta revisión no asigna una licencia abierta al código comercial.
+La identidad visual usa tipografías del sistema y dibujos originales en CSS. Las capturas muestran el funcionamiento local con datos ficticios. Las dependencias de terceros se instalan desde sus registros conservando sus licencias y avisos. El [aviso de derechos](../DERECHOS.md) describe el alcance de la publicación.
+
+El [logotipo horizontal](marca/firered-horizontal.webp) corresponde a la marca oficial de FireRed y está autorizado para el portafolio. Las capturas conservan la marca tipográfica de la demostración.
