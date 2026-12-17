@@ -41,7 +41,9 @@ jobs:
         run: |
           umask 077
           printf 'SAMPLE_DB_PASSWORD=%s\nSAMPLE_ADMIN_PASSWORD=%s\n' "$(openssl rand -hex 16)" "$(openssl rand -hex 16)" > .env
-          docker compose -p firered-ecommerce-ci up -d --build
-          curl --fail --retry 25 --retry-delay 2 --retry-connrefused http://127.0.0.1:8077/api/catalogo
+          docker compose -p firered-ecommerce-ci up -d --build --wait --wait-timeout 90
+          curl --fail --silent --show-error --retry 6 --retry-delay 2 --retry-all-errors http://127.0.0.1:8077/api/catalogo | python3 -c 'import json, sys; productos = json.load(sys.stdin); assert len(productos) == 3; assert any(p["slug"] == "casaca-alba" for p in productos); print("Catálogo ficticio disponible en Compose")'
+      - run: docker compose -p firered-ecommerce-ci ps -a
+        if: failure()
       - run: docker compose -p firered-ecommerce-ci down -v
         if: always()

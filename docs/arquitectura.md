@@ -31,7 +31,7 @@ Requiere Docker con el complemento Compose. Este perfil crea una base propia con
 ```powershell
 python -c "import secrets; f=open('.env','x'); print('SAMPLE_DB_PASSWORD='+secrets.token_hex(16), 'SAMPLE_ADMIN_PASSWORD='+secrets.token_hex(16), sep=chr(10), file=f); f.close()"
 docker compose -p firered-ecommerce-demo config --quiet
-docker compose -p firered-ecommerce-demo up -d --build
+docker compose -p firered-ecommerce-demo up -d --build --wait --wait-timeout 90
 ```
 
 Abre `http://127.0.0.1:8077`. Si necesitas otro puerto, configura `SAMPLE_PORT` en `.env` antes de iniciar. Para detener y conservar pedidos entre sesiones usa `docker compose -p firered-ecommerce-demo down`. Para reiniciar con los ejemplos originales, el comando `docker compose -p firered-ecommerce-demo down -v` elimina únicamente el volumen dedicado del proyecto Compose indicado.
